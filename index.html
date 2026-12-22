@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Precificação Inteligente | Souza &amp; Ferreira</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET — IDENTIDADE VISUAL SOUZA & FERREIRA
+       ========================================================================== */
+    :root {
+      --navy-950: #091a33;
+      --navy-900: #0f294d;
+      --navy-800: #1e5aa8;
+      --navy-700: #2b4c7e;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #dbe4f0;
+      --slate-100: #eef3f9;
+      --slate-50: #f4f7fb;
+      --white: #ffffff;
+
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+
+      --blue-700: #1e5aa8;
+      --blue-600: #0066ff;
+      --blue-500: #0ea5e9;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+
+      --violet-600: #7c3aed;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 41, 77, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 41, 77, 0.08), 0 1px 3px rgba(15, 41, 77, 0.04);
+      --shadow-lg: 0 10px 28px rgba(15, 41, 77, 0.12);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--slate-50);
+      color: var(--navy-900);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       HEADER
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 1.1rem 1.5rem;
+      border-bottom: 3px solid var(--blue-500);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-logo-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-md);
+      background-color: var(--white);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 102, 255, 0.28);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+    }
+
+    .brand-logo-wrap img,
+    .brand-logo-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 0.82rem;
+      color: #cfe3ff;
+      margin-top: 2px;
+    }
+
+    .privacy-strip {
+      background-color: #e8f1fc;
+      border-bottom: 1px solid #cfe0f5;
+      color: var(--navy-800);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.45rem 1.5rem;
+      text-align: center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--blue-600);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(0, 102, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--blue-700);
+    }
+
+    .btn-blue {
+      background-color: var(--blue-600);
+      color: var(--white);
+    }
+
+    .btn-blue:hover {
+      background-color: var(--blue-700);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--navy-800);
+      border-color: var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--slate-100);
+      border-color: var(--slate-400);
+    }
+
+    .btn-danger-ghost {
+      background-color: transparent;
+      color: var(--rose-600);
+      border-color: transparent;
+    }
+
+    .btn-danger-ghost:hover {
+      background-color: var(--rose-50);
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       LAYOUT PRINCIPAL
+       ========================================================================== */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .forms-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .results-column {
+      position: sticky;
+      top: 94px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ==========================================================================
+       CARDS & SECTIONS
+       ========================================================================== */
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1.15rem 1.35rem;
+      border-bottom: 1px solid var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background-color: var(--white);
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--navy-900);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .card-body {
+      padding: 1.35rem;
+    }
+
+    /* ==========================================================================
+       FORM CONTROLS
+       ========================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy-700);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix,
+    .input-suffix {
+      position: absolute;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      pointer-events: none;
+    }
+
+    .input-prefix {
+      left: 0.75rem;
+    }
+
+    .input-suffix {
+      right: 0.75rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 0.62rem 0.78rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--navy-900);
+      background-color: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input.has-prefix {
+      padding-left: 2.35rem;
+    }
+
+    input.has-suffix {
+      padding-right: 2.2rem;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Segmented Controls (Regime / Produto vs Servico) */
+    .segmented {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      background-color: var(--slate-100);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      gap: 4px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background-color: var(--white);
+      color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .toggle-row.reforma-highlight {
+      background: linear-gradient(135deg, var(--blue-50) 0%, #f0f9ff 100%);
+      border-color: #bfdbfe;
+    }
+
+    .toggle-info strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--navy-900);
+    }
+
+    .toggle-info span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-switch {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--slate-300);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider-switch::before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--white);
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider-switch {
+      background-color: var(--blue-600);
+    }
+
+    .switch input:checked + .slider-switch::before {
+      transform: translateX(20px);
+    }
+
+    /* Checkbox inline */
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--navy-800);
+      cursor: pointer;
+      padding: 0.45rem 0;
+    }
+
+    .checkbox-inline input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--blue-600);
+      cursor: pointer;
+    }
+
+    /* Range Slider */
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--emerald-600);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Sub-boxes */
+    .sub-panel {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+
+    .sub-panel.blue-panel {
+      background-color: var(--blue-50);
+      border-color: #bfdbfe;
+    }
+
+    /* Rateio Highlight Banner */
+    .rateio-banner {
+      margin-top: 1.15rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      color: var(--white);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .rateio-metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rateio-metric span {
+      font-size: 0.75rem;
+      color: var(--slate-300);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .rateio-metric strong {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .rateio-metric strong.highlight-emerald {
+      color: var(--emerald-500);
+    }
+
+    /* Tooltips / Help */
+    .help-tip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background-color: var(--slate-200);
+      color: var(--navy-700);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: help;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .help-tip:hover::after,
+    .help-tip:focus::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      right: -8px;
+      width: 240px;
+      padding: 0.6rem 0.75rem;
+      background-color: var(--navy-900);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 400;
+      line-height: 1.4;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .helper-note {
+      font-size: 0.76rem;
+      color: var(--slate-500);
+      margin-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       PAINEL DE RESULTADOS
+       ========================================================================== */
+    .result-hero {
+      background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 1.4rem;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .result-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-300);
+      font-weight: 600;
+    }
+
+    .regime-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .price-big {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1.1;
+      margin: 0.25rem 0 0.9rem;
+    }
+
+    .badges-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .kpi-box {
+      background-color: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.65rem;
+    }
+
+    .kpi-box span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--slate-300);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--white);
+    }
+
+    .kpi-box strong.emerald {
+      color: #34d399;
+    }
+
+    /* Alert Box */
+    .alert-box {
+      display: none;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--rose-50);
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    /* Stacked Bar Chart */
+    .chart-section {
+      margin-bottom: 1.15rem;
+    }
+
+    .chart-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy-700);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: var(--slate-200);
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .seg-custo { background-color: var(--navy-800); }
+    .seg-fixo { background-color: var(--amber-600); }
+    .seg-var { background-color: var(--violet-600); }
+    .seg-imp { background-color: var(--rose-600); }
+    .seg-lucro { background-color: var(--emerald-600); }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.55rem;
+      font-size: 0.74rem;
+      color: var(--slate-600);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Raio-X Table */
+    .raiox-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .raiox-table td {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .raiox-table tr:last-child td {
+      border-bottom: none;
+      font-weight: 700;
+      padding-top: 0.65rem;
+      color: var(--navy-900);
+    }
+
+    .raiox-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .raiox-table td.pct {
+      text-align: right;
+      color: var(--slate-500);
+      width: 68px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Reforma Comparison Card */
+    .reforma-compare {
+      display: none;
+      margin-top: 1.15rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--blue-50) 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+    }
+
+    .reforma-compare.show {
+      display: block;
+    }
+
+    .reforma-compare-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .reforma-compare-header h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue-700);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .diff-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .diff-up {
+      background-color: var(--rose-100);
+      color: var(--rose-600);
+    }
+
+    .diff-down {
+      background-color: var(--emerald-100);
+      color: var(--emerald-700);
+    }
+
+    .diff-neutral {
+      background-color: var(--slate-200);
+      color: var(--navy-700);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .compare-col {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+    }
+
+    .compare-col.reforma-col {
+      border-color: var(--blue-500);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+    }
+
+    .compare-col h5 {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      margin-bottom: 0.45rem;
+    }
+
+    .compare-col.reforma-col h5 {
+      color: var(--blue-700);
+    }
+
+    .compare-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 0.25rem;
+      color: var(--slate-600);
+    }
+
+    .compare-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-top: 0.45rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--slate-300);
+    }
+
+    /* ==========================================================================
+       TABELA DE ITENS SALVOS
+       ========================================================================== */
+    .saved-section {
+      margin-top: 2rem;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .saved-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .saved-table th {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      background-color: var(--slate-50);
+      color: var(--slate-600);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--slate-200);
+      white-space: nowrap;
+    }
+
+    .saved-table td {
+      padding: 0.8rem 0.9rem;
+      border-bottom: 1px solid var(--slate-100);
+      vertical-align: middle;
+    }
+
+    .saved-table tr:hover td {
+      background-color: var(--slate-50);
+    }
+
+    .type-tag {
+      display: inline-block;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .type-produto {
+      background-color: var(--blue-100);
+      color: var(--blue-700);
+    }
+
+    .type-servico {
+      background-color: var(--emerald-100);
+      color: var(--emerald-700);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.2rem 1rem;
+      color: var(--slate-500);
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       TOAST & MODAL (Sem alert/confirm nativos)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background-color: var(--navy-900);
+      color: var(--white);
+      padding: 0.8rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--emerald-500);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 110;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-box p {
+      font-size: 0.88rem;
+      color: var(--slate-600);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .app-footer {
+      text-align: center;
+      padding: 1.75rem 1rem 2.5rem;
+      color: var(--slate-500);
+      font-size: 0.8rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .results-column {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 1rem;
+      }
+
+      .form-grid,
+      .form-grid-3,
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .col-span-2 {
+        grid-column: span 1;
+      }
+
+      .badges-row {
+        grid-template-columns: 1fr;
+      }
+
+      .price-big {
+        font-size: 2rem;
+      }
+    }
+
+    /* ==========================================================================
+       IMPRESSÃO / PDF
+       ========================================================================== */
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+
+      .app-header {
+        position: static;
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .header-actions,
+      .no-print,
+      .toast,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+
+      .result-hero,
+      .rateio-banner,
+      .bar-seg {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       CABEÇALHO
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img
+            src="logo.fw.png"
+            alt="Logo Souza &amp; Ferreira"
+            onerror="this.style.display='none'; document.getElementById('logoFallbackSvg').style.display='block';"
+          />
+          <svg
+            id="logoFallbackSvg"
+            viewBox="0 0 120 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            style="display: none;"
+            aria-label="Logo Souza &amp; Ferreira"
+          >
+            <!-- Arco crescente inferior -->
+            <path d="M12 42 C10 78, 36 94, 62 94 C88 94, 112 76, 110 42 C106 68, 86 80, 62 80 C36 80, 18 68, 12 42 Z" fill="#1E5AA8"/>
+            <!-- Curva superior do S -->
+            <path d="M58 8 H44 C30 8, 24 18, 24 27 C24 37, 32 43, 44 45 L49 34 C41 33, 36 30, 36 25 C36 20, 41 17, 48 17 H54 L58 8 Z" fill="#2563EB"/>
+            <!-- Barra diagonal principal do F -->
+            <path d="M62 8 H96 L91 18 H68 L38 74 H26 L62 8 Z" fill="#0EA5E9"/>
+            <!-- Barra horizontal central (S/F) -->
+            <path d="M47 36 H82 L77 46 H42 L47 36 Z" fill="#0066FF"/>
+            <!-- Curva inferior do S -->
+            <path d="M82 38 C94 40, 100 48, 100 58 C100 69, 91 75, 76 75 H43 L48 65 H75 C83 65, 88 62, 88 56 C88 51, 84 48, 77 46 L82 38 Z" fill="#1E5AA8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Souza &amp; Ferreira • Contabilidade</h1>
+          <p>Calculadora de Precificação Inteligente &amp; Reforma Tributária (IBS/CBS)</p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <button type="button" class="btn btn-outline-light" id="btnPrintAll">
+          🖨️ Imprimir / Salvar PDF
+        </button>
+        <button type="button" class="btn btn-outline-light" id="btnResetAll">
+          ↺ Resetar Dados
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="privacy-strip no-print">
+    🔒 Privacidade garantida: seus dados ficam salvos apenas no seu navegador (offline). Ninguém além de você tem acesso aos seus números.
+  </div>
+
+  <!-- ========================================================================
+       CONTEÚDO PRINCIPAL
+       ======================================================================== -->
+  <main class="container">
+    <div class="main-grid">
+
+      <!-- COLUNA ESQUERDA: FORMULÁRIOS -->
+      <div class="forms-column">
+
+        <!-- BLOCO 1: PERFIL DA EMPRESA E CUSTOS FIXOS -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-badge">1</span>
+              <div>
+                <h2 class="card-title">Perfil da Empresa &amp; Custos Fixos (Rateio)</h2>
+                <p class="card-subtitle">Preencha uma vez — os dados ficam salvos automaticamente no seu navegador.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="field" style="margin-bottom: 1.1rem;">
+              <label>Regime Tributário da Empresa</label>
+              <div class="segmented" id="regimeSelector">
+                <button type="button" data-regime="simples" class="active">Simples Nacional</button>
+                <button type="button" data-regime="presumido">Lucro Presumido</button>
+                <button type="button" data-regime="real">Lucro Real</button>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="cfAluguel">Aluguel / Condomínio</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">R$</span>
+                  <input type="number" id="cfAluguel" class="has-prefix" min="0" step="0.01" value="2500" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cfAgua">Água</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">R$</span>
+                  <input type="number" id="cfAgua" class="has-prefix" min="0" step="0.01" value="180" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cfLuz">Energia Elétrica</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">R$</span>
+                  <input type="number" id="cfLuz" class="has-prefix" min="0" step="0.01" value="650" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cfTerceiros">Serviços de Terceiros</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">R$</span>
+                  <input type="number" id="cfTerceiros" class="has-prefix" min="0" step="0.01" value="1200" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cfFolha">Folha + Encargos</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">R$</span>
+                  <input type="number" id="cfFolha" class="has-prefix" min="0" step="0.01" value="6800" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cfOutros">Outros Custos Fixos</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">R$</span>
+                  <input type="number" id="cfOutros" class="has-prefix" min="0" step="0.01" value="670" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 1rem;">
+              <label for="faturamentoMedio">
+                <span>Faturamento Médio Mensal (ou Meta)</span>
+                <span class="help-tip" tabindex="0" data-tip="O Rateio divide o total dos seus custos fixos pelo faturamento médio mensal para descobrir qual percentual de cada venda precisa pagar a estrutura da empresa.">?</span>
+              </label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="faturamentoMedio" class="has-prefix" min="0" step="100" value="80000" />
+              </div>
+            </div>
+
+            <div class="rateio-banner">
+              <div class="rateio-metric">
+                <span>Total de Custos Fixos / Mês</span>
+                <strong id="displayTotalFixos">R$ 12.000,00</strong>
+              </div>
+              <div class="rateio-metric" style="text-align: right;">
+                <span>% de Rateio em Cada Venda</span>
+                <strong id="displayRateioPct" class="highlight-emerald">15,00%</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BLOCO 2: DADOS DO PRODUTO OU SERVIÇO -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-badge">2</span>
+              <div>
+                <h2 class="card-title">Dados do Produto ou Serviço</h2>
+                <p class="card-subtitle">Informe os custos diretos, taxas da venda e a margem de lucro desejada.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-grid" style="margin-bottom: 1rem;">
+              <div class="field">
+                <label>Tipo do Item</label>
+                <div class="segmented" id="tipoSelector">
+                  <button type="button" data-tipo="produto" class="active">📦 Produto</button>
+                  <button type="button" data-tipo="servico">🛠️ Serviço</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="itemNome">Nome do Produto ou Serviço</label>
+                <input type="text" id="itemNome" placeholder="Ex: Camisa Polo / Consultoria Mensal" value="Produto Exemplo" />
+              </div>
+            </div>
+
+            <!-- CAMPOS DE PRODUTO -->
+            <div id="camposProduto">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="custoCompra">Custo de Compra / Produção</label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="custoCompra" class="has-prefix" min="0" step="0.01" value="100" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="freteEmbalagem">Frete / Embalagem</label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="freteEmbalagem" class="has-prefix" min="0" step="0.01" value="10" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="icmsStValor">
+                    <span>ICMS-ST na Entrada (se houver)</span>
+                    <span class="help-tip" tabindex="0" data-tip="Valor de ICMS Substituição Tributária pago na compra do produto. É somado diretamente ao custo de aquisição.">?</span>
+                  </label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="icmsStValor" class="has-prefix" min="0" step="0.01" value="0" />
+                  </div>
+                </div>
+                <div class="field" id="wrapIcmsCompra">
+                  <label for="icmsCompraPct">
+                    <span>ICMS na Compra (Crédito)</span>
+                    <span class="help-tip" tabindex="0" data-tip="Alíquota de ICMS destacada na nota fiscal de compra. Gera crédito para empresas no Lucro Real ou Lucro Presumido.">?</span>
+                  </label>
+                  <div class="input-wrap">
+                    <input type="number" id="icmsCompraPct" class="has-suffix" min="0" max="35" step="0.1" value="12" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DIFAL TOGGLE -->
+              <div style="margin-top: 1rem;">
+                <label class="toggle-row" for="difalAtivo">
+                  <div class="toggle-info">
+                    <strong>Incide DIFAL na compra interestadual?</strong>
+                    <span>Diferencial de alíquota entre o estado de origem e o seu estado (adicionado ao custo).</span>
+                  </div>
+                  <span class="switch">
+                    <input type="checkbox" id="difalAtivo" />
+                    <span class="slider-switch"></span>
+                  </span>
+                </label>
+
+                <div id="difalPanel" class="sub-panel hidden">
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="difalInter">Alíquota Interestadual</label>
+                      <select id="difalInter">
+                        <option value="4">4% (Importados)</option>
+                        <option value="7">7% (Sul/Sudeste → N/NE/CO)</option>
+                        <option value="12" selected>12% (Demais operações)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="difalInterna">Alíquota Interna do Estado</label>
+                      <div class="input-wrap">
+                        <input type="number" id="difalInterna" class="has-suffix" min="0" max="35" step="0.5" value="17" />
+                        <span class="input-suffix">%</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label>DIFAL Calculado</label>
+                      <div class="input-wrap">
+                        <input type="text" id="difalValorDisplay" readonly value="R$ 0,00" style="background: #f1f5f9; font-weight: 700; color: #0f172a;" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CAMPOS DE SERVIÇO -->
+            <div id="camposServico" class="hidden">
+              <div class="field">
+                <label for="custoServico">Custo Direto do Serviço (Insumos / Mão de obra direta / Horas)</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">R$</span>
+                  <input type="number" id="custoServico" class="has-prefix" min="0" step="0.01" value="150" />
+                </div>
+              </div>
+            </div>
+
+            <!-- DESPESAS VARIÁVEIS E MARGEM -->
+            <div class="form-grid" style="margin-top: 1.15rem;">
+              <div class="field">
+                <label for="taxaVendaPct">Taxa Maquininha / PIX / Marketplace</label>
+                <div class="input-wrap">
+                  <input type="number" id="taxaVendaPct" class="has-suffix" min="0" max="50" step="0.1" value="3" />
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="comissaoPct">Comissão de Venda</label>
+                <div class="input-wrap">
+                  <input type="number" id="comissaoPct" class="has-suffix" min="0" max="50" step="0.1" value="2" />
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 1.15rem;">
+              <label for="margemLucroPct">
+                <span>Margem de Lucro Líquido Desejada</span>
+                <strong id="margemLabelVal" style="color: var(--emerald-600);">20,0%</strong>
+              </label>
+              <div class="range-row">
+                <input type="range" id="margemSlider" min="0" max="65" step="0.5" value="20" />
+                <div class="input-wrap" style="width: 105px;">
+                  <input type="number" id="margemLucroPct" class="has-suffix" min="0" max="90" step="0.5" value="20" />
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BLOCO 3: MOTOR TRIBUTÁRIO + REFORMA TRIBUTÁRIA -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-badge">3</span>
+              <div>
+                <h2 class="card-title">Motor Tributário &amp; Reforma Tributária (IBS/CBS)</h2>
+                <p class="card-subtitle">Configuração dos impostos do regime atual e simulação pós-reforma.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+
+            <!-- SIMPLES NACIONAL -->
+            <div id="motorSimples">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="simplesAnexo">Anexo do Simples Nacional (Sugestão inicial)</label>
+                  <select id="simplesAnexo">
+                    <option value="4.0">Anexo I — Comércio (início 4,0%)</option>
+                    <option value="4.5">Anexo II — Indústria (início 4,5%)</option>
+                    <option value="6.0">Anexo III — Serviços (início 6,0%)</option>
+                    <option value="4.5">Anexo IV — Serviços s/ CPP (início 4,5%)</option>
+                    <option value="15.5">Anexo V — Serviços Intelectuais (início 15,5%)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="simplesDasPct">Alíquota Efetiva do DAS (%)</label>
+                  <div class="input-wrap">
+                    <input type="number" id="simplesDasPct" class="has-suffix" min="0" max="33" step="0.01" value="6.0" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+              </div>
+              <p class="helper-note">Dica: informe a alíquota efetiva do último PGDAS enviado pelo escritório.</p>
+            </div>
+
+            <!-- LUCRO PRESUMIDO -->
+            <div id="motorPresumido" class="hidden">
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="lpPis">PIS (Cumulativo)</label>
+                  <div class="input-wrap">
+                    <input type="number" id="lpPis" class="has-suffix" min="0" max="10" step="0.01" value="0.65" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="lpCofins">COFINS (Cumulativo)</label>
+                  <div class="input-wrap">
+                    <input type="number" id="lpCofins" class="has-suffix" min="0" max="15" step="0.01" value="3.00" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+                <div class="field" id="lpWrapIcms">
+                  <label for="lpIcms">ICMS na Venda</label>
+                  <div class="input-wrap">
+                    <input type="number" id="lpIcms" class="has-suffix" min="0" max="35" step="0.5" value="17" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+                <div class="field hidden" id="lpWrapIss">
+                  <label for="lpIss">ISS (Serviço)</label>
+                  <div class="input-wrap">
+                    <input type="number" id="lpIss" class="has-suffix" min="2" max="5" step="0.5" value="5" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid" style="margin-top: 0.85rem;">
+                <div class="field">
+                  <label for="lpIrCsll">IRPJ + CSLL Efetivo s/ Faturamento</label>
+                  <div class="input-wrap">
+                    <input type="number" id="lpIrCsll" class="has-suffix" min="0" max="20" step="0.01" value="2.28" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                  <span class="helper-note">Padrão: 2,28% (Comércio) ou 7,68% (Serviços).</span>
+                </div>
+                <div class="field" style="justify-content: center;">
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="lpAdicionalIrpj" />
+                    <span>Adicional de 10% do IRPJ (lucro &gt; R$ 20 mil/mês)</span>
+                  </label>
+                  <label class="checkbox-inline" id="lpWrapCreditoIcms">
+                    <input type="checkbox" id="lpUsarCreditoIcms" checked />
+                    <span>Abater crédito de ICMS da compra no custo</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- LUCRO REAL -->
+            <div id="motorReal" class="hidden">
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="lrPis">PIS (Não Cumulativo)</label>
+                  <div class="input-wrap">
+                    <input type="number" id="lrPis" class="has-suffix" min="0" max="10" step="0.01" value="1.65" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="lrCofins">COFINS (Não Cumulativo)</label>
+                  <div class="input-wrap">
+                    <input type="number" id="lrCofins" class="has-suffix" min="0" max="15" step="0.01" value="7.60" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+                <div class="field" id="lrWrapIcms">
+                  <label for="lrIcms">ICMS na Venda</label>
+                  <div class="input-wrap">
+                    <input type="number" id="lrIcms" class="has-suffix" min="0" max="35" step="0.5" value="17" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+                <div class="field hidden" id="lrWrapIss">
+                  <label for="lrIss">ISS (Serviço)</label>
+                  <div class="input-wrap">
+                    <input type="number" id="lrIss" class="has-suffix" min="2" max="5" step="0.5" value="5" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sub-panel" style="margin-top: 0.85rem;">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="lrAdicionalIrpj" />
+                  <span>Incidir Adicional de 10% do IRPJ (IRPJ 25% + CSLL 9% = 34% sobre o lucro)</span>
+                </label>
+                <p class="helper-note">
+                  No Lucro Real, o crédito de PIS/COFINS (9,25%) e ICMS na entrada é abatido automaticamente do custo, e o IRPJ/CSLL (24% ou 34%) incide <strong>sobre o lucro</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- REFORMA TRIBUTÁRIA TOGGLE -->
+            <div style="margin-top: 1.35rem;">
+              <label class="toggle-row reforma-highlight" for="reformaAtiva">
+                <div class="toggle-info">
+                  <strong>⚖️ Simular Reforma Tributária (IBS / CBS)</strong>
+                  <span>Compara o regime atual com o novo cálculo <strong>por fora</strong> e não-cumulatividade plena.</span>
+                </div>
+                <span class="switch">
+                  <input type="checkbox" id="reformaAtiva" />
+                  <span class="slider-switch"></span>
+                </span>
+              </label>
+
+              <div id="reformaPanel" class="sub-panel blue-panel hidden">
+                <div class="form-grid">
+                  <div class="field col-span-2">
+                    <label for="reformaCenario">Cenário / Ano de Transição</label>
+                    <select id="reformaCenario">
+                      <option value="2026">2026 — Teste (CBS 0,9% + IBS 0,1% = 1,0%)</option>
+                      <option value="2027">2027 — Transição CBS (CBS 8,8% + IBS 0,1% = 8,9%)</option>
+                      <option value="plena" selected>Reforma Plena — Padrão (CBS 8,8% + IBS 17,7% = 26,5%)</option>
+                      <option value="plena28">Reforma Plena — Conservador (CBS 9,3% + IBS 18,7% = 28,0%)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="reformaCbsPct">CBS Federal (%)</label>
+                    <div class="input-wrap">
+                      <input type="number" id="reformaCbsPct" class="has-suffix" min="0" max="25" step="0.1" value="8.8" />
+                      <span class="input-suffix">%</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="reformaIbsPct">
+                      <span>IBS Estadual/Mun. (%)</span>
+                      <span class="help-tip" tabindex="0" data-tip="No cálculo por fora, o IBS + CBS incide sobre o preço líquido sem compor a própria base de cálculo, diferente do ICMS atual.">?</span>
+                    </label>
+                    <div class="input-wrap">
+                      <input type="number" id="reformaIbsPct" class="has-suffix" min="0" max="30" step="0.1" value="17.7" />
+                      <span class="input-suffix">%</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="reformaReducao">Redução de Alíquota (Regime Diferenciado)</label>
+                    <select id="reformaReducao">
+                      <option value="0" selected>Padrão (0% de redução)</option>
+                      <option value="30">Profissões Regulamentadas (-30%)</option>
+                      <option value="60">Saúde / Educação / Alimentos (-60%)</option>
+                      <option value="100">Alíquota Zero (-100%)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="reformaCreditoPct">Crédito IBS/CBS nas Compras (%)</label>
+                    <div class="input-wrap">
+                      <input type="number" id="reformaCreditoPct" class="has-suffix" min="0" max="40" step="0.1" value="26.5" />
+                      <span class="input-suffix">%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- OPÇÃO ESPECÍFICA DO SIMPLES NACIONAL -->
+                <div id="reformaSimplesOpt" class="field" style="margin-top: 0.9rem;">
+                  <label>Modalidade no Simples Nacional Pós-Reforma</label>
+                  <div class="segmented" id="simplesReformaSelector">
+                    <button type="button" data-modo="das" class="active">Por dentro do DAS</button>
+                    <button type="button" data-modo="hibrido">Híbrido (IBS/CBS por fora p/ B2B)</button>
+                  </div>
+                  <span class="helper-note">No modo Híbrido, a empresa recolhe IBS/CBS por fora para transferir crédito integral a clientes PJ.</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUNA DIREITA: PAINEL DE RESULTADOS EM TEMPO REAL -->
+      <aside class="results-column">
+        <div class="card">
+          <div class="result-hero">
+            <div class="result-hero-top">
+              <span class="result-label" id="resHeroLabel">Preço Sugerido de Venda</span>
+              <span class="regime-pill" id="resRegimePill">Simples Nacional</span>
+            </div>
+            <div class="price-big" id="resPrecoFinal">R$ 0,00</div>
+            <div class="badges-row">
+              <div class="kpi-box">
+                <span>Markup</span>
+                <strong id="resMarkup">0,00x</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Margem Contrib.</span>
+                <strong id="resMargemContrib">R$ 0,00</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Lucro Líquido</span>
+                <strong id="resLucroValor" class="emerald">R$ 0,00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <!-- ALERTA DE INVIABILIDADE -->
+            <div class="alert-box" id="alertInviavel">
+              ⚠️ <strong>Atenção:</strong> A soma dos percentuais (custos fixos + taxas + impostos + lucro) atingiu ou superou <strong>95%</strong>. Reduza a margem desejada ou revise o rateio para obter um preço matematicamente viável.
+            </div>
+
+            <!-- GRÁFICO DE BARRA EMPILHADA -->
+            <div class="chart-section">
+              <div class="chart-title">Composição do Preço (Regime Atual)</div>
+              <div class="stacked-bar" id="stackedBar">
+                <div class="bar-seg seg-custo" id="segCusto" style="width: 40%;"></div>
+                <div class="bar-seg seg-fixo" id="segFixo" style="width: 15%;"></div>
+                <div class="bar-seg seg-var" id="segVar" style="width: 5%;"></div>
+                <div class="bar-seg seg-imp" id="segImp" style="width: 20%;"></div>
+                <div class="bar-seg seg-lucro" id="segLucro" style="width: 20%;"></div>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot seg-custo"></i> Custo</span>
+                <span class="legend-item"><i class="dot seg-fixo"></i> Fixos</span>
+                <span class="legend-item"><i class="dot seg-var"></i> Variáveis</span>
+                <span class="legend-item"><i class="dot seg-imp"></i> Impostos</span>
+                <span class="legend-item"><i class="dot seg-lucro"></i> Lucro</span>
+              </div>
+            </div>
+
+            <!-- TABELA RAIO-X -->
+            <table class="raiox-table">
+              <tbody>
+                <tr>
+                  <td>Custo Direto <span id="lblDifalNota" style="font-size:0.75rem;color:var(--slate-500);"></span></td>
+                  <td class="num" id="rxCustoVal">R$ 0,00</td>
+                  <td class="pct" id="rxCustoPct">0,0%</td>
+                </tr>
+                <tr>
+                  <td>Rateio de Custos Fixos</td>
+                  <td class="num" id="rxFixoVal">R$ 0,00</td>
+                  <td class="pct" id="rxFixoPct">0,0%</td>
+                </tr>
+                <tr>
+                  <td>Despesas Variáveis (Taxas/Com.)</td>
+                  <td class="num" id="rxVarVal">R$ 0,00</td>
+                  <td class="pct" id="rxVarPct">0,0%</td>
+                </tr>
+                <tr>
+                  <td>Impostos (Regime Atual)</td>
+                  <td class="num" id="rxImpVal">R$ 0,00</td>
+                  <td class="pct" id="rxImpPct">0,0%</td>
+                </tr>
+                <tr>
+                  <td style="color: var(--emerald-700); font-weight: 600;">Lucro Líquido</td>
+                  <td class="num" style="color: var(--emerald-700); font-weight: 700;" id="rxLucroVal">R$ 0,00</td>
+                  <td class="pct" style="color: var(--emerald-700); font-weight: 600;" id="rxLucroPct">0,0%</td>
+                </tr>
+                <tr>
+                  <td>Preço de Venda Sugerido</td>
+                  <td class="num" id="rxTotalVal">R$ 0,00</td>
+                  <td class="pct">100%</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- COMPARATIVO REFORMA TRIBUTÁRIA -->
+            <div class="reforma-compare" id="reformaCompareBox">
+              <div class="reforma-compare-header">
+                <h4>Comparativo Reforma (IBS/CBS)</h4>
+                <span class="diff-badge diff-neutral" id="refDiffBadge">0,0%</span>
+              </div>
+              <div class="compare-grid">
+                <div class="compare-col">
+                  <h5>Regime Atual</h5>
+                  <div class="compare-line">
+                    <span>Impostos (por dentro)</span>
+                    <strong id="cmpAtualImp">R$ 0,00</strong>
+                  </div>
+                  <div class="compare-line">
+                    <span>Lucro Líquido</span>
+                    <strong id="cmpAtualLucro">R$ 0,00</strong>
+                  </div>
+                  <div class="compare-total">
+                    <span>Preço Final</span>
+                    <span id="cmpAtualTotal">R$ 0,00</span>
+                  </div>
+                </div>
+                <div class="compare-col reforma-col">
+                  <h5>Pós-Reforma (<span id="cmpRefAliq">26,5%</span>)</h5>
+                  <div class="compare-line">
+                    <span>Preço Líquido</span>
+                    <strong id="cmpRefLiq">R$ 0,00</strong>
+                  </div>
+                  <div class="compare-line">
+                    <span>IBS/CBS (por fora)</span>
+                    <strong id="cmpRefImp">R$ 0,00</strong>
+                  </div>
+                  <div class="compare-total">
+                    <span>Preço na Nota</span>
+                    <span id="cmpRefTotal">R$ 0,00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.25rem;" class="no-print">
+              <button type="button" class="btn btn-primary btn-full" id="btnSaveItem">
+                💾 Salvar Item na Lista
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- ======================================================================
+         LISTA DE PRODUTOS E SERVIÇOS PRECIFICADOS
+         ====================================================================== -->
+    <section class="card saved-section">
+      <div class="card-header">
+        <div class="no-print" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportBackup">
+            ⬇️ Exportar Backup (.json)
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnImportBackup">
+            ⬆️ Importar Backup
+          </button>
+          <input type="file" id="importBackupFile" accept=".json,application/json" class="hidden" />
+          <button type="button" class="btn btn-outline btn-sm" id="btnPrintTable">
+            🖨️ Imprimir Tabela
+          </button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="saved-table" id="savedTable">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Tipo</th>
+              <th>Regime</th>
+              <th>Custo Direto</th>
+              <th>Margem</th>
+              <th>Preço Atual</th>
+              <th>Pós-Reforma</th>
+              <th class="no-print" style="text-align: right;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="savedTableBody">
+            <!-- Preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <strong>Souza &amp; Ferreira • Consultoria e Assessoria Contábil</strong> — Simulador gerencial de precificação.<br />
+    🔒 Seus dados ficam salvos apenas no seu navegador (offline). Os valores da Reforma Tributária refletem estimativas da LC 214/2025 e devem ser validados com seu contador.
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Salvo com sucesso!</div>
+
+  <!-- MODAL DE CONFIRMAÇÃO -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">Confirmar ação</h3>
+      <p id="modalMsg">Tem certeza que deseja continuar?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="modalCancel">Cancelar</button>
+        <button type="button" class="btn btn-blue" id="modalConfirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       LÓGICA JAVASCRIPT (MOTOR DE PRECIFICAÇÃO + PERSISTÊNCIA)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY_CONFIG = 'sf_precificacao_config_v1';
+      const STORAGE_KEY_ITEMS = 'sf_precificacao_items_v1';
+
+      // Estado da aplicação
+      let state = {
+        regime: 'simples', // 'simples' | 'presumido' | 'real'
+        tipo: 'produto',   // 'produto' | 'servico'
+        simplesReformaModo: 'das', // 'das' | 'hibrido'
+        editingId: null,
+        savedItems: []
+      };
+
+      // Referências DOM
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        // Custos fixos
+        cfAluguel: $('cfAluguel'),
+        cfAgua: $('cfAgua'),
+        cfLuz: $('cfLuz'),
+        cfTerceiros: $('cfTerceiros'),
+        cfFolha: $('cfFolha'),
+        cfOutros: $('cfOutros'),
+        faturamentoMedio: $('faturamentoMedio'),
+        displayTotalFixos: $('displayTotalFixos'),
+        displayRateioPct: $('displayRateioPct'),
+
+        // Produto / Serviço
+        itemNome: $('itemNome'),
+        camposProduto: $('camposProduto'),
+        camposServico: $('camposServico'),
+        custoCompra: $('custoCompra'),
+        freteEmbalagem: $('freteEmbalagem'),
+        icmsStValor: $('icmsStValor'),
+        icmsCompraPct: $('icmsCompraPct'),
+        wrapIcmsCompra: $('wrapIcmsCompra'),
+        difalAtivo: $('difalAtivo'),
+        difalPanel: $('difalPanel'),
+        difalInter: $('difalInter'),
+        difalInterna: $('difalInterna'),
+        difalValorDisplay: $('difalValorDisplay'),
+        custoServico: $('custoServico'),
+        taxaVendaPct: $('taxaVendaPct'),
+        comissaoPct: $('comissaoPct'),
+        margemSlider: $('margemSlider'),
+        margemLucroPct: $('margemLucroPct'),
+        margemLabelVal: $('margemLabelVal'),
+
+        // Motor Tributário
+        motorSimples: $('motorSimples'),
+        simplesAnexo: $('simplesAnexo'),
+        simplesDasPct: $('simplesDasPct'),
+
+        motorPresumido: $('motorPresumido'),
+        lpPis: $('lpPis'),
+        lpCofins: $('lpCofins'),
+        lpIcms: $('lpIcms'),
+        lpIss: $('lpIss'),
+        lpWrapIcms: $('lpWrapIcms'),
+        lpWrapIss: $('lpWrapIss'),
+        lpIrCsll: $('lpIrCsll'),
+        lpAdicionalIrpj: $('lpAdicionalIrpj'),
+        lpWrapCreditoIcms: $('lpWrapCreditoIcms'),
+        lpUsarCreditoIcms: $('lpUsarCreditoIcms'),
+
+        motorReal: $('motorReal'),
+        lrPis: $('lrPis'),
+        lrCofins: $('lrCofins'),
+        lrIcms: $('lrIcms'),
+        lrIss: $('lrIss'),
+        lrWrapIcms: $('lrWrapIcms'),
+        lrWrapIss: $('lrWrapIss'),
+        lrAdicionalIrpj: $('lrAdicionalIrpj'),
+
+        // Reforma
+        reformaAtiva: $('reformaAtiva'),
+        reformaPanel: $('reformaPanel'),
+        reformaCenario: $('reformaCenario'),
+        reformaCbsPct: $('reformaCbsPct'),
+        reformaIbsPct: $('reformaIbsPct'),
+        reformaReducao: $('reformaReducao'),
+        reformaCreditoPct: $('reformaCreditoPct'),
+        reformaSimplesOpt: $('reformaSimplesOpt'),
+
+        // Resultados
+        resHeroLabel: $('resHeroLabel'),
+        resRegimePill: $('resRegimePill'),
+        resPrecoFinal: $('resPrecoFinal'),
+        resMarkup: $('resMarkup'),
+        resMargemContrib: $('resMargemContrib'),
+        resLucroValor: $('resLucroValor'),
+        alertInviavel: $('alertInviavel'),
+
+        segCusto: $('segCusto'),
+        segFixo: $('segFixo'),
+        segVar: $('segVar'),
+        segImp: $('segImp'),
+        segLucro: $('segLucro'),
+
+        lblDifalNota: $('lblDifalNota'),
+        rxCustoVal: $('rxCustoVal'),
+        rxCustoPct: $('rxCustoPct'),
+        rxFixoVal: $('rxFixoVal'),
+        rxFixoPct: $('rxFixoPct'),
+        rxVarVal: $('rxVarVal'),
+        rxVarPct: $('rxVarPct'),
+        rxImpVal: $('rxImpVal'),
+        rxImpPct: $('rxImpPct'),
+        rxLucroVal: $('rxLucroVal'),
+        rxLucroPct: $('rxLucroPct'),
+        rxTotalVal: $('rxTotalVal'),
+
+        reformaCompareBox: $('reformaCompareBox'),
+        refDiffBadge: $('refDiffBadge'),
+        cmpAtualImp: $('cmpAtualImp'),
+        cmpAtualLucro: $('cmpAtualLucro'),
+        cmpAtualTotal: $('cmpAtualTotal'),
+        cmpRefAliq: $('cmpRefAliq'),
+        cmpRefLiq: $('cmpRefLiq'),
+        cmpRefImp: $('cmpRefImp'),
+        cmpRefTotal: $('cmpRefTotal'),
+
+        // Lista e Ações
+        btnSaveItem: $('btnSaveItem'),
+        btnPrintAll: $('btnPrintAll'),
+        btnPrintTable: $('btnPrintTable'),
+        btnResetAll: $('btnResetAll'),
+        btnExportBackup: $('btnExportBackup'),
+        btnImportBackup: $('btnImportBackup'),
+        importBackupFile: $('importBackupFile'),
+        savedTableBody: $('savedTableBody'),
+        toast: $('toast'),
+
+        // Modal
+        confirmModal: $('confirmModal'),
+        modalTitle: $('modalTitle'),
+        modalMsg: $('modalMsg'),
+        modalCancel: $('modalCancel'),
+        modalConfirm: $('modalConfirm')
+      };
+
+      // Utilitários de formatação
+      const fmtBRL = (val) => {
+        if (!isFinite(val) || isNaN(val)) return 'R$ 0,00';
+        return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      };
+
+      const fmtPct = (val) => {
+        if (!isFinite(val) || isNaN(val)) return '0,0%';
+        return val.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '%';
+      };
+
+      const num = (el) => {
+        const v = parseFloat(el.value);
+        return isNaN(v) || v < 0 ? 0 : v;
+      };
+
+      // Toast
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2800);
+      }
+
+      // Modal de Confirmação customizado
+      let modalCallback = null;
+      function openConfirm(title, msg, onConfirm) {
+        els.modalTitle.textContent = title;
+        els.modalMsg.textContent = msg;
+        modalCallback = onConfirm;
+        els.confirmModal.classList.add('show');
+      }
+
+      els.modalCancel.addEventListener('click', () => {
+        els.confirmModal.classList.remove('show');
+        modalCallback = null;
+      });
+
+      els.modalConfirm.addEventListener('click', () => {
+        els.confirmModal.classList.remove('show');
+        if (typeof modalCallback === 'function') modalCallback();
+        modalCallback = null;
+      });
+
+      // ======================================================================
+      // ATUALIZAÇÃO DE UI CONFORME REGIME / TIPO
+      // ======================================================================
+      function syncVisibility() {
+        const isProd = state.tipo === 'produto';
+        els.camposProduto.classList.toggle('hidden', !isProd);
+        els.camposServico.classList.toggle('hidden', isProd);
+
+        // ICMS na compra só faz sentido exibir destaque para Presumido/Real
+        els.wrapIcmsCompra.style.opacity = state.regime === 'simples' ? '0.55' : '1';
+
+        // Motores tributários
+        els.motorSimples.classList.toggle('hidden', state.regime !== 'simples');
+        els.motorPresumido.classList.toggle('hidden', state.regime !== 'presumido');
+        els.motorReal.classList.toggle('hidden', state.regime !== 'real');
+
+        // ICMS vs ISS
+        els.lpWrapIcms.classList.toggle('hidden', !isProd);
+        els.lpWrapIss.classList.toggle('hidden', isProd);
+        els.lpWrapCreditoIcms.classList.toggle('hidden', !isProd);
+
+        els.lrWrapIcms.classList.toggle('hidden', !isProd);
+        els.lrWrapIss.classList.toggle('hidden', isProd);
+
+        // DIFAL e Reforma
+        els.difalPanel.classList.toggle('hidden', !els.difalAtivo.checked);
+        els.reformaPanel.classList.toggle('hidden', !els.reformaAtiva.checked);
+        els.reformaSimplesOpt.classList.toggle('hidden', state.regime !== 'simples');
+
+        // Atualiza segmented buttons
+        document.querySelectorAll('#regimeSelector button').forEach((b) => {
+          b.classList.toggle('active', b.dataset.regime === state.regime);
+        });
+        document.querySelectorAll('#tipoSelector button').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tipo === state.tipo);
+        });
+        document.querySelectorAll('#simplesReformaSelector button').forEach((b) => {
+          b.classList.toggle('active', b.dataset.modo === state.simplesReformaModo);
+        });
+
+        const regimeNames = {
+          simples: 'Simples Nacional',
+          presumido: 'Lucro Presumido',
+          real: 'Lucro Real'
+        };
+        els.resRegimePill.textContent = regimeNames[state.regime];
+      }
+
+      // ======================================================================
+      // MOTOR DE CÁLCULO PRINCIPAL
+      // ======================================================================
+      function calculate() {
+        // 1. Custos Fixos e Rateio
+        const totalFixos =
+          num(els.cfAluguel) +
+          num(els.cfAgua) +
+          num(els.cfLuz) +
+          num(els.cfTerceiros) +
+          num(els.cfFolha) +
+          num(els.cfOutros);
+
+        const faturamento = num(els.faturamentoMedio);
+        const rateioFixoPct = faturamento > 0 ? (totalFixos / faturamento) * 100 : 0;
+
+        els.displayTotalFixos.textContent = fmtBRL(totalFixos);
+        els.displayRateioPct.textContent = fmtPct(rateioFixoPct);
+
+        // 2. Custo Direto e DIFAL
+        const isProd = state.tipo === 'produto';
+        let custoCompra = 0;
+        let frete = 0;
+        let icmsSt = 0;
+        let difalValor = 0;
+        let custoDiretoBruto = 0;
+
+        if (isProd) {
+          custoCompra = num(els.custoCompra);
+          frete = num(els.freteEmbalagem);
+          icmsSt = num(els.icmsStValor);
+          if (els.difalAtivo.checked) {
+            const inter = parseFloat(els.difalInter.value) || 0;
+            const interna = num(els.difalInterna);
+            if (interna > inter) {
+              difalValor = custoCompra * ((interna - inter) / 100);
+            }
+          }
+          els.difalValorDisplay.value = fmtBRL(difalValor);
+          custoDiretoBruto = custoCompra + frete + icmsSt + difalValor;
+        } else {
+          custoDiretoBruto = num(els.custoServico);
+        }
+
+        // 3. Despesas Variáveis e Margem
+        const despVarPct = num(els.taxaVendaPct) + num(els.comissaoPct);
+        const margemDesejadaPct = num(els.margemLucroPct);
+        els.margemLabelVal.textContent = fmtPct(margemDesejadaPct);
+
+        // 4. Regime Atual (Cálculo por dentro)
+        let custoBaseAtual = custoDiretoBruto;
+        let impostosAtualPct = 0;
+        let margemBrutaNecessariaPct = margemDesejadaPct;
+
+        if (state.regime === 'simples') {
+          impostosAtualPct = num(els.simplesDasPct);
+        } else if (state.regime === 'presumido') {
+          const pis = num(els.lpPis);
+          const cofins = num(els.lpCofins);
+          const icmsOuIss = isProd ? num(els.lpIcms) : num(els.lpIss);
+          let irCsll = num(els.lpIrCsll);
+          if (els.lpAdicionalIrpj.checked) {
+            irCsll += isProd ? 0.80 : 3.20;
+          }
+          if (isProd && els.lpUsarCreditoIcms.checked) {
+            const credIcms = custoCompra * (num(els.icmsCompraPct) / 100);
+            custoBaseAtual = Math.max(0, custoDiretoBruto - credIcms);
+          }
+          impostosAtualPct = pis + cofins + icmsOuIss + irCsll;
+        } else if (state.regime === 'real') {
+          const pis = num(els.lrPis);
+          const cofins = num(els.lrCofins);
+          const icmsOuIss = isProd ? num(els.lrIcms) : num(els.lrIss);
+
+          // Créditos não-cumulativos na entrada
+          const baseCredito = isProd ? custoCompra : custoDiretoBruto;
+          const credPisCofins = baseCredito * ((pis + cofins) / 100);
+          const credIcms = isProd ? custoCompra * (num(els.icmsCompraPct) / 100) : 0;
+          custoBaseAtual = Math.max(0, custoDiretoBruto - credPisCofins - credIcms);
+
+          // IRPJ (15% + opcional 10%) + CSLL (9%) sobre o lucro
+          const irCsllRate = els.lrAdicionalIrpj.checked ? 0.34 : 0.24;
+          margemBrutaNecessariaPct = margemDesejadaPct / (1 - irCsllRate);
+          const irCsllSobreVendaPct = margemBrutaNecessariaPct - margemDesejadaPct;
+
+          impostosAtualPct = pis + cofins + icmsOuIss + irCsllSobreVendaPct;
+        }
+
+        const somaPctAtual = rateioFixoPct + despVarPct + impostosAtualPct + margemDesejadaPct;
+        const inviavelAtual = somaPctAtual >= 95;
+        els.alertInviavel.classList.toggle('show', inviavelAtual);
+
+        let precoAtual = 0;
+        if (!inviavelAtual && custoBaseAtual > 0) {
+          precoAtual = custoBaseAtual / (1 - somaPctAtual / 100);
+        }
+
+        const valorFixoAtual = precoAtual * (rateioFixoPct / 100);
+        const valorVarAtual = precoAtual * (despVarPct / 100);
+        const valorImpAtual = precoAtual * (impostosAtualPct / 100);
+        const valorLucroAtual = precoAtual * (margemDesejadaPct / 100);
+        const margemContribVal = precoAtual - custoBaseAtual - valorVarAtual - valorImpAtual;
+        const markupMult = custoDiretoBruto > 0 ? precoAtual / custoDiretoBruto : 0;
+
+        // Atualiza Hero e Raio-X
+        els.resPrecoFinal.textContent = inviavelAtual ? 'Inviável' : fmtBRL(precoAtual);
+        els.resMarkup.textContent = inviavelAtual ? '—' : markupMult.toFixed(2).replace('.', ',') + 'x';
+        els.resMargemContrib.textContent = inviavelAtual ? '—' : fmtBRL(margemContribVal);
+        els.resLucroValor.textContent = inviavelAtual ? '—' : fmtBRL(valorLucroAtual);
+
+        els.lblDifalNota.textContent = difalValor > 0 ? `(+ DIFAL ${fmtBRL(difalValor)})` : '';
+
+        const pctCusto = precoAtual > 0 ? (custoBaseAtual / precoAtual) * 100 : 0;
+        els.rxCustoVal.textContent = fmtBRL(custoBaseAtual);
+        els.rxCustoPct.textContent = fmtPct(pctCusto);
+        els.rxFixoVal.textContent = fmtBRL(valorFixoAtual);
+        els.rxFixoPct.textContent = fmtPct(rateioFixoPct);
+        els.rxVarVal.textContent = fmtBRL(valorVarAtual);
+        els.rxVarPct.textContent = fmtPct(despVarPct);
+        els.rxImpVal.textContent = fmtBRL(valorImpAtual);
+        els.rxImpPct.textContent = fmtPct(impostosAtualPct);
+        els.rxLucroVal.textContent = fmtBRL(valorLucroAtual);
+        els.rxLucroPct.textContent = fmtPct(margemDesejadaPct);
+        els.rxTotalVal.textContent = fmtBRL(precoAtual);
+
+        // Atualiza Barra Empilhada
+        if (!inviavelAtual && precoAtual > 0) {
+          els.segCusto.style.width = `${Math.max(0, pctCusto)}%`;
+          els.segFixo.style.width = `${Math.max(0, rateioFixoPct)}%`;
+          els.segVar.style.width = `${Math.max(0, despVarPct)}%`;
+          els.segImp.style.width = `${Math.max(0, impostosAtualPct)}%`;
+          els.segLucro.style.width = `${Math.max(0, margemDesejadaPct)}%`;
+        } else {
+          els.segCusto.style.width = '0%';
+          els.segFixo.style.width = '0%';
+          els.segVar.style.width = '0%';
+          els.segImp.style.width = '0%';
+          els.segLucro.style.width = '0%';
+        }
+
+        // 5. Simulação Reforma Tributária (IBS / CBS por fora)
+        let precoFinalReforma = null;
+        if (els.reformaAtiva.checked) {
+          els.reformaCompareBox.classList.add('show');
+
+          const aliqBase = num(els.reformaCbsPct) + num(els.reformaIbsPct);
+          const reducao = parseFloat(els.reformaReducao.value) || 0;
+          const ibsCbsEfetivoPct = aliqBase * (1 - reducao / 100);
+          const credIbsCbsPct = num(els.reformaCreditoPct);
+
+          let precoLiqRef = 0;
+          let ibsCbsValor = 0;
+
+          if (state.regime === 'simples' && state.simplesReformaModo === 'das') {
+            // Simples por dentro do DAS mantém a mesma estrutura do DAS
+            precoLiqRef = precoAtual;
+            ibsCbsValor = 0;
+            precoFinalReforma = precoAtual;
+            els.cmpRefAliq.textContent = 'DAS';
+          } else {
+            // Cálculo POR FORA (Lucro Real, Presumido ou Simples Híbrido)
+            const baseCompraRef = isProd ? (custoCompra + frete) : custoDiretoBruto;
+            const creditoIbsCbs = (isProd ? custoCompra : custoDiretoBruto) * (credIbsCbsPct / 100);
+            const custoLiqRef = Math.max(0, baseCompraRef - creditoIbsCbs);
+
+            let impostoInternoRefPct = 0;
+            if (state.regime === 'presumido') {
+              let irCsll = num(els.lpIrCsll);
+              if (els.lpAdicionalIrpj.checked) irCsll += isProd ? 0.80 : 3.20;
+              impostoInternoRefPct = irCsll;
+            } else if (state.regime === 'real') {
+              const irCsllRate = els.lrAdicionalIrpj.checked ? 0.34 : 0.24;
+              impostoInternoRefPct = (margemDesejadaPct / (1 - irCsllRate)) - margemDesejadaPct;
+            } else if (state.regime === 'simples' && state.simplesReformaModo === 'hibrido') {
+              // Parcela residual do DAS (IRPJ/CSLL/CPP estimada em ~45% do DAS)
+              impostoInternoRefPct = num(els.simplesDasPct) * 0.45;
+            }
+
+            const somaLiqPct = rateioFixoPct + despVarPct + impostoInternoRefPct + margemDesejadaPct;
+            if (somaLiqPct < 95 && custoLiqRef > 0) {
+              precoLiqRef = custoLiqRef / (1 - somaLiqPct / 100);
+              ibsCbsValor = precoLiqRef * (ibsCbsEfetivoPct / 100);
+              precoFinalReforma = precoLiqRef + ibsCbsValor;
+            } else {
+              precoFinalReforma = 0;
+            }
+            els.cmpRefAliq.textContent = fmtPct(ibsCbsEfetivoPct);
+          }
+
+          els.cmpAtualImp.textContent = fmtBRL(valorImpAtual);
+          els.cmpAtualLucro.textContent = fmtBRL(valorLucroAtual);
+          els.cmpAtualTotal.textContent = fmtBRL(precoAtual);
+
+          els.cmpRefLiq.textContent = fmtBRL(precoLiqRef);
+          els.cmpRefImp.textContent = fmtBRL(ibsCbsValor);
+          els.cmpRefTotal.textContent = fmtBRL(precoFinalReforma);
+
+          if (precoAtual > 0 && precoFinalReforma > 0) {
+            const diffPct = ((precoFinalReforma - precoAtual) / precoAtual) * 100;
+            const sign = diffPct > 0 ? '+' : '';
+            els.refDiffBadge.textContent = `${sign}${diffPct.toFixed(1).replace('.', ',')}%`;
+            els.refDiffBadge.className = 'diff-badge ' + (diffPct > 0.2 ? 'diff-up' : diffPct < -0.2 ? 'diff-down' : 'diff-neutral');
+          } else {
+            els.refDiffBadge.textContent = '0,0%';
+            els.refDiffBadge.className = 'diff-badge diff-neutral';
+          }
+        } else {
+          els.reformaCompareBox.classList.remove('show');
+        }
+
+        saveConfig();
+
+        return {
+          custoDiretoBruto,
+          precoAtual,
+          precoFinalReforma,
+          margemDesejadaPct,
+          inviavelAtual
+        };
+      }
+
+      // ======================================================================
+      // PERSISTÊNCIA LOCAL (localStorage)
+      // ======================================================================
+      function saveConfig() {
+        try {
+          const cfg = {
+            regime: state.regime,
+            tipo: state.tipo,
+            simplesReformaModo: state.simplesReformaModo,
+            cfAluguel: els.cfAluguel.value,
+            cfAgua: els.cfAgua.value,
+            cfLuz: els.cfLuz.value,
+            cfTerceiros: els.cfTerceiros.value,
+            cfFolha: els.cfFolha.value,
+            cfOutros: els.cfOutros.value,
+            faturamentoMedio: els.faturamentoMedio.value,
+            simplesAnexo: els.simplesAnexo.value,
+            simplesDasPct: els.simplesDasPct.value,
+            lpPis: els.lpPis.value,
+            lpCofins: els.lpCofins.value,
+            lpIcms: els.lpIcms.value,
+            lpIss: els.lpIss.value,
+            lpIrCsll: els.lpIrCsll.value,
+            lpAdicionalIrpj: els.lpAdicionalIrpj.checked,
+            lpUsarCreditoIcms: els.lpUsarCreditoIcms.checked,
+            lrPis: els.lrPis.value,
+            lrCofins: els.lrCofins.value,
+            lrIcms: els.lrIcms.value,
+            lrIss: els.lrIss.value,
+            lrAdicionalIrpj: els.lrAdicionalIrpj.checked,
+            reformaAtiva: els.reformaAtiva.checked,
+            reformaCenario: els.reformaCenario.value,
+            reformaCbsPct: els.reformaCbsPct.value,
+            reformaIbsPct: els.reformaIbsPct.value,
+            reformaReducao: els.reformaReducao.value,
+            reformaCreditoPct: els.reformaCreditoPct.value
+          };
+          localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(cfg));
+        } catch (e) {
+          // Ignora erro de quota/privacidade
+        }
+      }
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_CONFIG);
+          if (raw) {
+            const cfg = JSON.parse(raw);
+            if (cfg.regime) state.regime = cfg.regime;
+            if (cfg.tipo) state.tipo = cfg.tipo;
+            if (cfg.simplesReformaModo) state.simplesReformaModo = cfg.simplesReformaModo;
+
+            const fields = [
+              'cfAluguel', 'cfAgua', 'cfLuz', 'cfTerceiros', 'cfFolha', 'cfOutros',
+              'faturamentoMedio', 'simplesAnexo', 'simplesDasPct', 'lpPis', 'lpCofins',
+              'lpIcms', 'lpIss', 'lpIrCsll', 'lrPis', 'lrCofins', 'lrIcms', 'lrIss',
+              'reformaCenario', 'reformaCbsPct', 'reformaIbsPct', 'reformaReducao', 'reformaCreditoPct'
+            ];
+            fields.forEach((k) => {
+              if (cfg[k] !== undefined && els[k]) els[k].value = cfg[k];
+            });
+
+            if (cfg.lpAdicionalIrpj !== undefined) els.lpAdicionalIrpj.checked = cfg.lpAdicionalIrpj;
+            if (cfg.lpUsarCreditoIcms !== undefined) els.lpUsarCreditoIcms.checked = cfg.lpUsarCreditoIcms;
+            if (cfg.lrAdicionalIrpj !== undefined) els.lrAdicionalIrpj.checked = cfg.lrAdicionalIrpj;
+            if (cfg.reformaAtiva !== undefined) els.reformaAtiva.checked = cfg.reformaAtiva;
+          }
+
+          const rawItems = localStorage.getItem(STORAGE_KEY_ITEMS);
+          if (rawItems) {
+            state.savedItems = JSON.parse(rawItems);
+          }
+        } catch (e) {
+          state.savedItems = [];
+        }
+      }
+
+      function saveItemsToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(state.savedItems));
+        } catch (e) {}
+      }
+
+      // ======================================================================
+      // LISTA DE ITENS SALVOS
+      // ======================================================================
+      function renderSavedTable() {
+        if (!state.savedItems.length) {
+          els.savedTableBody.innerHTML = `
+            <tr>
+              <td colspan="8" class="empty-state">
+                Nenhum produto ou serviço salvo ainda. Preencha os dados acima e clique em <strong>"Salvar Item na Lista"</strong>.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        const regimeMap = { simples: 'Simples', presumido: 'Presumido', real: 'Lucro Real' };
+
+        els.savedTableBody.innerHTML = state.savedItems.map((item) => `
+          <tr>
+            <td><strong>${escapeHtml(item.nome)}</strong></td>
+            <td><span class="type-tag type-${item.tipo}">${item.tipo === 'produto' ? 'Produto' : 'Serviço'}</span></td>
+            <td>${regimeMap[item.regime] || item.regime}</td>
+            <td>${fmtBRL(item.custoDireto)}</td>
+            <td>${fmtPct(item.margem)}</td>
+            <td><strong>${fmtBRL(item.precoAtual)}</strong></td>
+            <td>${item.precoReforma ? `<strong style="color:var(--blue-700)">${fmtBRL(item.precoReforma)}</strong>` : '<span style="color:var(--slate-400)">—</span>'}</td>
+            <td class="no-print" style="text-align: right; white-space: nowrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.__sfEditItem('${item.id}')">Editar</button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" onclick="window.__sfDeleteItem('${item.id}')">Excluir</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      window.__sfEditItem = function (id) {
+        const item = state.savedItems.find((i) => i.id === id);
+        if (!item) return;
+
+        state.editingId = id;
+        state.tipo = item.tipo;
+        state.regime = item.regime;
+        els.itemNome.value = item.nome;
+        els.custoCompra.value = item.custoCompra ?? 0;
+        els.freteEmbalagem.value = item.freteEmbalagem ?? 0;
+        els.icmsStValor.value = item.icmsStValor ?? 0;
+        els.custoServico.value = item.custoServico ?? 0;
+        els.taxaVendaPct.value = item.taxaVendaPct ?? 0;
+        els.comissaoPct.value = item.comissaoPct ?? 0;
+        els.margemLucroPct.value = item.margem ?? 20;
+        els.margemSlider.value = item.margem ?? 20;
+
+        els.btnSaveItem.textContent = '💾 Atualizar Item na Lista';
+        syncVisibility();
+        calculate();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Item carregado para edição.');
+      };
+
+      window.__sfDeleteItem = function (id) {
+        openConfirm('Excluir item', 'Deseja remover este item da sua lista de precificação?', () => {
+          state.savedItems = state.savedItems.filter((i) => i.id !== id);
+          saveItemsToStorage();
+          renderSavedTable();
+          showToast('Item removido da lista.');
+        });
+      };
+
+      // ======================================================================
+      // EVENT LISTENERS
+      // ======================================================================
+      // Regime
+      document.querySelectorAll('#regimeSelector button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.regime = btn.dataset.regime;
+          syncVisibility();
+          calculate();
+        });
+      });
+
+      // Tipo (Produto vs Serviço)
+      document.querySelectorAll('#tipoSelector button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.tipo = btn.dataset.tipo;
+          // Ajusta sugestão de IRPJ/CSLL no Lucro Presumido automaticamente
+          if (state.tipo === 'produto' && parseFloat(els.lpIrCsll.value) === 7.68) {
+            els.lpIrCsll.value = '2.28';
+          } else if (state.tipo === 'servico' && parseFloat(els.lpIrCsll.value) === 2.28) {
+            els.lpIrCsll.value = '7.68';
+          }
+          syncVisibility();
+          calculate();
+        });
+      });
+
+      // Simples Reforma Modo
+      document.querySelectorAll('#simplesReformaSelector button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.simplesReformaModo = btn.dataset.modo;
+          syncVisibility();
+          calculate();
+        });
+      });
+      // Cenário Reforma atualiza alíquotas CBS e IBS
+      els.reformaCenario.addEventListener('change', () => {
+        const val = els.reformaCenario.value;
+        if (val === '2026') {
+          els.reformaCbsPct.value = '0.9';
+          els.reformaIbsPct.value = '0.1';
+          els.reformaCreditoPct.value = '1.0';
+        } else if (val === '2027') {
+          els.reformaCbsPct.value = '8.8';
+          els.reformaIbsPct.value = '0.1';
+          els.reformaCreditoPct.value = '8.9';
+        } else if (val === 'plena28') {
+          els.reformaCbsPct.value = '9.3';
+          els.reformaIbsPct.value = '18.7';
+          els.reformaCreditoPct.value = '28.0';
+        } else {
+          els.reformaCbsPct.value = '8.8';
+          els.reformaIbsPct.value = '17.7';
+          els.reformaCreditoPct.value = '26.5';
+        }
+        calculate();
+      });
+
+      // Slider e Input de Margem sincronizados
+      els.margemSlider.addEventListener('input', () => {
+        els.margemLucroPct.value = els.margemSlider.value;
+        calculate();
+      });
+      els.margemLucroPct.addEventListener('input', () => {
+        els.margemSlider.value = Math.min(65, Math.max(0, num(els.margemLucroPct)));
+        calculate();
+      });
+
+      // Toggles
+      els.difalAtivo.addEventListener('change', () => { syncVisibility(); calculate(); });
+      els.reformaAtiva.addEventListener('change', () => { syncVisibility(); calculate(); });
+
+      // Recálculo em tempo real para todos os inputs e selects
+      document.querySelectorAll('input, select').forEach((el) => {
+        if (el !== els.margemSlider && el !== els.margemLucroPct) {
+          el.addEventListener('input', calculate);
+          el.addEventListener('change', calculate);
+        }
+      });
+
+      // Salvar item na lista
+      els.btnSaveItem.addEventListener('click', () => {
+        const res = calculate();
+        if (res.inviavelAtual || res.precoAtual <= 0) {
+          showToast('Ajuste os valores para um preço válido antes de salvar.');
+          return;
+        }
+
+        const nome = (els.itemNome.value || '').trim() || (state.tipo === 'produto' ? 'Produto sem nome' : 'Serviço sem nome');
+        const payload = {
+          id: state.editingId || String(Date.now()),
+          nome,
+          tipo: state.tipo,
+          regime: state.regime,
+          custoDireto: res.custoDiretoBruto,
+          custoCompra: num(els.custoCompra),
+          freteEmbalagem: num(els.freteEmbalagem),
+          icmsStValor: num(els.icmsStValor),
+          custoServico: num(els.custoServico),
+          taxaVendaPct: num(els.taxaVendaPct),
+          comissaoPct: num(els.comissaoPct),
+          margem: res.margemDesejadaPct,
+          precoAtual: res.precoAtual,
+          precoReforma: els.reformaAtiva.checked ? res.precoFinalReforma : null
+        };
+
+        if (state.editingId) {
+          const idx = state.savedItems.findIndex((i) => i.id === state.editingId);
+          if (idx >= 0) state.savedItems[idx] = payload;
+          state.editingId = null;
+          els.btnSaveItem.textContent = '💾 Salvar Item na Lista';
+          showToast('Item atualizado na lista!');
+        } else {
+          state.savedItems.unshift(payload);
+          showToast('Item salvo na lista com sucesso!');
+        }
+
+        saveItemsToStorage();
+        renderSavedTable();
+      });
+
+      // Imprimir
+      els.btnPrintAll.addEventListener('click', () => window.print());
+      els.btnPrintTable.addEventListener('click', () => window.print());
+
+      // Exportar Backup (.json)
+      els.btnExportBackup.addEventListener('click', () => {
+        try {
+          const backup = {
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            config: JSON.parse(localStorage.getItem(STORAGE_KEY_CONFIG) || '{}'),
+            items: state.savedItems
+          };
+          const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'backup-precificacao-souza-ferreira.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Backup exportado com sucesso!');
+        } catch (e) {
+          showToast('Não foi possível exportar o backup.');
+        }
+      });
+
+      // Importar Backup (.json)
+      els.btnImportBackup.addEventListener('click', () => {
+        els.importBackupFile.value = '';
+        els.importBackupFile.click();
+      });
+
+      els.importBackupFile.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed.config) {
+              localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(parsed.config));
+            }
+            if (Array.isArray(parsed.items)) {
+              state.savedItems = parsed.items;
+              saveItemsToStorage();
+            }
+            loadConfig();
+            syncVisibility();
+            renderSavedTable();
+            calculate();
+            showToast('Backup importado com sucesso!');
+          } catch (err) {
+            showToast('Arquivo de backup inválido.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Resetar dados
+      els.btnResetAll.addEventListener('click', () => {
+        openConfirm(
+          'Resetar todos os dados?',
+          'Isso limpará os custos fixos salvos e toda a lista de produtos/serviços precificados neste navegador.',
+          () => {
+            localStorage.removeItem(STORAGE_KEY_CONFIG);
+            localStorage.removeItem(STORAGE_KEY_ITEMS);
+            window.location.reload();
+          }
+        );
+      });
+
+      // Inicialização
+      loadConfig();
+      syncVisibility();
+      renderSavedTable();
+      calculate();
+    })();
+  </script>
+</body>
+</html>
